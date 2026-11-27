@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Configures Nginx to listen on port 80 across all active IPv4 interfaces
+service apache2 stop 2>/dev/null || true
+ln -sf /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default
+sed -i 's/listen 8080/listen 80/g' /etc/nginx/sites-available/default
+service nginx restart
